@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Friendship Question</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background-color: #fff0f5;
+      overflow: hidden;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      margin-top: 120px;
+      font-size: 28px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      margin: 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+    }
+
+    #yes {
+      background-color: #ff69b4;
+      color: white;
+    }
+
+    #no {
+      background-color: #888;
+      color: white;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .flower, .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: fall 4s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-50px); }
+      100% { transform: translateY(100vh); }
+    }
+  </style>
+</head>
+<body>
+
+<h1>Am I your favorite, my best friend? 💛</h1>
+<button id="yes" onclick="yesClicked()">Yes 💖</button>
+<button id="no" onmouseover="moveNo()">No 😅</button>
+
+<script>
+let yesCount = 0;
+
+function moveNo() {
+  const noBtn = document.getElementById('no');
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+}
+
+function yesClicked() {
+  yesCount++;
+  
+  if (yesCount === 1) {
+    for (let i = 0; i < 30; i++) {
+      const flower = document.createElement('div');
+      flower.className = 'flower';
+      const colors = ['#ffb6c1','#ffffff','#dda0dd'];
+      flower.style.color = colors[Math.floor(Math.random()*colors.length)];
+      flower.style.left = Math.random()*window.innerWidth + 'px';
+      flower.style.top = '-50px';
+      flower.innerHTML = '🌸';
+      document.body.appendChild(flower);
+    }
+
+    for (let i = 0; i < 15; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      const colors = ['#ff0000','#ff69b4'];
+      heart.style.color = colors[Math.floor(Math.random()*colors.length)];
+      heart.style.left = Math.random()*window.innerWidth + 'px';
+      heart.style.top = '-50px';
+      heart.innerHTML = '💖';
+      document.body.appendChild(heart);
+    }
+  } else {
+    alert('Oops… wrong answer! Try again.');
+    location.reload();
+  }
+}
+</script>
+
+</body>
+</html>
